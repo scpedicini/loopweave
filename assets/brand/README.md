@@ -32,6 +32,8 @@ by Vite. Files under `public` require stable external URLs and are copied as-is.
 Do not edit generated derivatives independently.
 
 The fixed palette is near-black `#090b0f`, mint `#64e9c4`, and violet
-`#9b71ff`. The artwork master must remain 1200 by 630 pixels. The generator uses
-it directly for the textless app hero, then adds the approved left-aligned title
-and subtitle treatment when producing the social card.
+`#9b71ff`. The artwork master must remain 1200 by 630 pixels. The generator crops
+the loop from its right side for the textless app hero (converting its black
+background to true alpha so it blends over any surface), and adds the approved
+left-aligned title and subtitle treatment to the full canvas when producing the
+social card.

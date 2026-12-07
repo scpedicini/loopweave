@@ -81,12 +81,13 @@ select:focus-visible,
 }
 
 .app-shell {
+  /* Content is capped at 1440px via padding so the header and footer rules
+     still run edge to edge on wider screens. */
+  --content-inset: max(0px, (100% - 1440px) / 2);
+
   display: flex;
   flex-direction: column;
-  width: min(1440px, 100%);
   min-height: 100vh;
-  margin: 0 auto;
-  border-inline: 1px solid rgba(255, 255, 255, 0.045);
 }
 
 .topbar {
@@ -94,7 +95,7 @@ select:focus-visible,
   align-items: center;
   justify-content: space-between;
   height: 76px;
-  padding: 0 clamp(22px, 5vw, 72px);
+  padding: 0 calc(var(--content-inset) + clamp(22px, 5vw, 72px));
   border-bottom: 1px solid var(--border);
   background: rgba(9, 11, 15, 0.76);
   backdrop-filter: blur(18px);
@@ -159,7 +160,7 @@ select:focus-visible,
 
 main {
   flex: 1;
-  padding: 0 clamp(20px, 5vw, 72px) 80px;
+  padding: 0 calc(var(--content-inset) + clamp(20px, 5vw, 72px)) 80px;
 }
 
 .hero-section {
@@ -177,6 +178,10 @@ main {
   min-width: 0;
 }
 
+.hero-copy {
+  container-type: inline-size;
+}
+
 .eyebrow,
 .panel-label,
 .candidate-kicker {
@@ -190,10 +195,10 @@ main {
 }
 
 .hero-copy h1 {
-  max-width: 640px;
-  margin: 17px 0 25px;
+  margin: 0 0 25px;
   color: #f1f4f5;
-  font-size: clamp(58px, 6.6vw, 94px);
+  /* Sized to the column so "Create a seamless loop." fits on one line. */
+  font-size: clamp(30px, 11.4cqi, 94px);
   font-weight: 520;
   letter-spacing: -0.067em;
   line-height: 0.86;
@@ -237,7 +242,6 @@ main {
 .drop-zone {
   --drop-artwork-opacity: 0.88;
   --drop-artwork-scale: 1;
-  --drop-mark-animation: none;
 
   position: relative;
   display: flex;
@@ -300,7 +304,6 @@ main {
 .drop-zone.is-busy {
   --drop-artwork-opacity: 0.55;
   --drop-artwork-scale: 1.018;
-  --drop-mark-animation: busy-breathe 1.6s ease-in-out infinite;
 
   border-color: rgba(100, 233, 196, 0.62);
   background-color: rgba(100, 233, 196, 0.035);
@@ -311,50 +314,27 @@ main {
 }
 
 .drop-artwork {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: right center;
+  display: block;
+  width: min(100%, 380px);
+  height: auto;
+  margin: 0 0 18px;
   opacity: var(--drop-artwork-opacity);
   pointer-events: none;
   transform: scale(var(--drop-artwork-scale));
-  transform-origin: right center;
   transition:
     opacity 240ms ease,
     transform 420ms ease;
 }
 
 .drop-content {
-  position: relative;
-  z-index: 1;
   display: flex;
   flex: 1;
   flex-direction: column;
-  align-items: flex-start;
-  justify-content: flex-end;
+  align-items: center;
+  justify-content: center;
   min-height: 440px;
   padding: 32px 34px;
-  background:
-    linear-gradient(90deg, rgba(9, 11, 15, 0.94) 0%, rgba(9, 11, 15, 0.52) 53%, transparent 82%),
-    linear-gradient(0deg, rgba(9, 11, 15, 0.97) 0%, rgba(9, 11, 15, 0.16) 73%);
-}
-
-.drop-visual {
-  width: 96px;
-  height: 64px;
-  margin: 0 0 auto;
-  animation: var(--drop-mark-animation);
-}
-
-.drop-visual img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  object-position: left center;
-  filter: drop-shadow(0 0 13px rgba(100, 233, 196, 0.16));
+  text-align: center;
 }
 
 .drop-title {
@@ -370,7 +350,6 @@ main {
   color: var(--muted);
   font-size: 13px;
   line-height: 1.55;
-  text-align: left;
 }
 
 .button {
@@ -1428,7 +1407,7 @@ footer {
   gap: 25px;
   align-items: center;
   justify-content: space-between;
-  padding: 26px clamp(22px, 5vw, 72px);
+  padding: 26px calc(var(--content-inset) + clamp(22px, 5vw, 72px));
   border-top: 1px solid var(--border);
   color: var(--quiet);
   font-size: 10px;
@@ -1470,13 +1449,6 @@ footer {
   100% {
     opacity: 0;
     stroke-width: 14;
-  }
-}
-
-@keyframes busy-breathe {
-  50% {
-    opacity: 0.62;
-    transform: scale(0.96);
   }
 }
 
@@ -1532,10 +1504,6 @@ footer {
     padding: 48px 0;
   }
 
-  .hero-copy h1 {
-    font-size: clamp(50px, 16vw, 68px);
-  }
-
   .hero-copy,
   .hero-description,
   .capability-list,
@@ -1556,11 +1524,6 @@ footer {
   .drop-content {
     min-height: 385px;
     padding: 25px 23px;
-  }
-
-  .drop-artwork {
-    object-fit: contain;
-    object-position: center;
   }
 
   .source-header {
@@ -1616,10 +1579,6 @@ footer {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-
-  .drop-zone.is-busy {
-    --drop-mark-animation: none;
   }
 
   .analysis-orbit i,
