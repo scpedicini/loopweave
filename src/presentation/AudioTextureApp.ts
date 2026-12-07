@@ -977,8 +977,7 @@ export class AudioTextureApp {
         <main id="top">
           <section class="hero-section">
             <div class="hero-copy">
-              <p class="eyebrow">For ambient recordings</p>
-              <h1>Create a<br><em>seamless loop.</em></h1>
+              <h1>Create a <em>seamless loop.</em></h1>
               <p class="hero-description">Load a longer recording-crackling fire, rain, running water, or another steady sound. Loopweave finds a natural place to repeat, blends the transition, and exports a loop for games, soundscapes, or other projects.</p>
               <div class="capability-list" aria-label="Capabilities">
                 <span>Recurrence search</span><span>Phase-aware refinement</span><span>Lossless WAV</span>
@@ -987,11 +986,8 @@ export class AudioTextureApp {
 
             <div id="drop-zone" class="drop-zone" role="button" tabindex="0" aria-label="Choose or drop an audio file">
               <input id="audio-file" type="file" accept="audio/*,.wav,.mp3,.flac,.ogg,.oga,.opus,.m4a,.aac,.aif,.aiff,.webm" hidden>
-              <img class="drop-artwork" src="${heroArtworkUrl}" width="1200" height="630" alt="">
               <div class="drop-content">
-                <div class="drop-visual" aria-hidden="true">
-                  <img src="${brandMarkUrl}" width="96" height="96" alt="">
-                </div>
+                <img class="drop-artwork" src="${heroArtworkUrl}" width="708" height="368" alt="">
                 <p id="drop-title" class="drop-title">${DEFAULT_DROP_TITLE}</p>
                 <p id="drop-copy" class="drop-copy">${DEFAULT_DROP_COPY}</p>
                 <button id="choose-file" class="button button--primary" type="button">Choose local file</button>

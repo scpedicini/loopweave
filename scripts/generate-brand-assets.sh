@@ -63,11 +63,25 @@ magick "$icon_master" \
   -define webp:lossless=true \
   "$project_root/src/assets/brand/loopweave-mark.webp"
 
+# The in-app hero is just the loop, cropped (with room for its glow) from the
+# right side of the canvas and converted from glow-on-black to true alpha:
+# alpha = max(R,G,B), colour = RGB / alpha. Composited over black it matches
+# the master; over any other background it blends without a visible rectangle.
 magick "$artwork_master" \
-  -strip \
+  -crop 708x368+492+131 \
+  +repage \
   -colorspace sRGB \
+  \( +clone -separate -evaluate-sequence Max \) \
+  \( -clone 0 -clone 1 -compose DivideSrc -composite \) \
+  -delete 0 \
+  +swap \
+  -alpha off \
+  -compose CopyOpacity \
+  -composite \
+  -strip \
   -depth 8 \
   -quality 92 \
+  -define webp:alpha-quality=100 \
   -define webp:method=6 \
   "$project_root/src/assets/brand/loopweave-hero.webp"
 
